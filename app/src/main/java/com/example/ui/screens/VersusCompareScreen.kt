@@ -296,7 +296,7 @@ fun VersusCompareScreen(
             .fillMaxSize()
             .background(DarkScaffoldBg)
     ) {
-        // Clean Borderless Top App Bar (Single Clear Save Pill)
+        // Top app bar
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -353,7 +353,7 @@ fun VersusCompareScreen(
                     }
                 }
 
-                // Single Primary Save Pill
+                // Save matchup button
                 Row(
                     modifier = Modifier
                         .height(38.dp)
@@ -396,7 +396,7 @@ fun VersusCompareScreen(
             contentPadding = PaddingValues(top = 14.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // 1. DUAL ELEMENTAL ARENA STAGE (FIGHTER A vs FIGHTER B)
+            // 1. Fighter A vs Fighter B selector cards
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(modifier = Modifier.fillMaxWidth()) {
@@ -433,7 +433,7 @@ fun VersusCompareScreen(
                             )
                         }
 
-                        // Sculptural Dual-Elemental VS Medallion
+                        // Center VS badge
                         Box(
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -459,7 +459,7 @@ fun VersusCompareScreen(
                         }
                     }
 
-                    // Clean 2-Button Stage Control Row (Swap + Random; Save lives in Top Bar)
+                    // Swap and randomizer buttons
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -488,7 +488,7 @@ fun VersusCompareScreen(
                 }
             }
 
-            // 2. MIRROR STAT COMPARISON + SPEED TIER VERDICT
+            // 2. Mirror base stat comparison and speed verdict
             item {
                 Column(
                     modifier = Modifier
@@ -547,7 +547,7 @@ fun VersusCompareScreen(
 
                     MirrorStatBarRow("BST", fighterA.bst, fighterB.bst, 780, fighterAAccent, fighterBAccent, isTotal = true)
 
-                    // Borderless Tinted Speed Tier Verdict Banner
+                    // Speed tier verdict banner
                     val speDiff = fighterA.speed - fighterB.speed
                     val speedAccent = when {
                         speDiff > 0 -> fighterAAccent
@@ -605,7 +605,7 @@ fun VersusCompareScreen(
                 }
             }
 
-            // 3. HEAD-TO-HEAD STAB MATCHUP VERDICT (PER-TYPE ACCURATE)
+            // 3. Head-to-head STAB matchup verdict
             item {
                 val maxA = bestAStab?.second ?: 1f
                 val maxB = bestBStab?.second ?: 1f
@@ -692,7 +692,7 @@ fun VersusCompareScreen(
                 }
             }
 
-            // 4. LIVE API DEEP SPECS (EXPLICIT 3-STATE: LOADING / ERROR + RETRY / SUCCESS)
+            // 4. Live PokéAPI deep specs (loading, error, success states)
             item {
                 val detailA = liveDetailsMap[fighterA.id]
                 val detailB = liveDetailsMap[fighterB.id]
@@ -845,7 +845,7 @@ fun VersusCompareScreen(
                 }
             }
 
-            // 5. SAVED COMPARISONS HISTORY (SQLITE + JSON AUTOSAVE CRUD)
+            // 5. Saved comparisons history (SQLite + JSON autosave)
             item {
                 Column(
                     modifier = Modifier
@@ -1049,7 +1049,7 @@ fun VersusCompareScreen(
                     )
                 }
 
-                // Clean Unclipped Tactical Note Input
+                // Tactical note input
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text(
                         text = "Tactical Note",
@@ -1820,7 +1820,7 @@ private fun VersusPokemonPickerDialog(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Unclipped Centered Pill Search Input
+            // Search input
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
