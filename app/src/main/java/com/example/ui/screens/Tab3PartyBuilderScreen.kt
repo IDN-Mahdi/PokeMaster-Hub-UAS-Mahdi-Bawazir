@@ -61,7 +61,7 @@ fun Tab3PartyBuilderScreen(
     // Pair(slot, moveIndex: 1..4 for Moves, 5 for Secret Type)
     var typePickerTarget by remember { mutableStateOf<Pair<PartySlot, Int>?>(null) }
 
-    // Default to 6-Slot Pokéball Party Dock (2x3 Grid) so users never see 6 stacked empty boxes
+    // Default to compact 2x3 party grid view
     var isCompactPartyGrid by remember { mutableStateOf(true) }
     var expandedSlotInCompactMode by remember { mutableStateOf<Int?>(null) }
 
@@ -129,7 +129,7 @@ fun Tab3PartyBuilderScreen(
             .fillMaxSize()
             .background(DarkScaffoldBg)
     ) {
-        // Modern Borderless Top Header
+        // Top header
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -186,7 +186,7 @@ fun Tab3PartyBuilderScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // Tonal View Toggle: 2×3 Dock vs Full List
+                    // View toggle: 2x3 dock vs full list
                     Box(
                         modifier = Modifier
                             .height(34.dp)
@@ -207,7 +207,7 @@ fun Tab3PartyBuilderScreen(
                         )
                     }
 
-                    // Tactile AI Coach Pill Button
+                    // Tactical Coach button
                     Box(
                         modifier = Modifier
                             .height(34.dp)
@@ -245,7 +245,7 @@ fun Tab3PartyBuilderScreen(
             HorizontalDivider(thickness = 0.5.dp, color = HairlineSubtle)
         }
 
-        // Scrollable Content: 6-Slot Party Dock + Panel A (Defense) + Panel B (Offense)
+        // Party dock, defensive summary, and offensive coverage
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -253,7 +253,7 @@ fun Tab3PartyBuilderScreen(
             contentPadding = PaddingValues(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // 1. 6-SLOT POKÉBALL PARTY DOCK (2×3) OR FULL LIST
+            // 1. 6-slot party dock (2x3 grid or full list)
             if (isCompactPartyGrid) {
                 item {
                     PokeballSixSlotPartyDock(
@@ -324,7 +324,7 @@ fun Tab3PartyBuilderScreen(
                 }
             }
 
-            // 2. PANEL A: "HOW YOUR TEAM TAKES DAMAGE" (OPEN TONAL LAYOUT)
+            // 2. Panel A: Defensive matchup summary
             item {
                 Column(
                     modifier = Modifier
@@ -334,7 +334,7 @@ fun Tab3PartyBuilderScreen(
                         .border(0.75.dp, HairlineSubtle, RoundedCornerShape(20.dp))
                         .padding(16.dp)
                 ) {
-                    // Editorial Header
+                    // Section header
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -722,7 +722,7 @@ fun Tab3PartyBuilderScreen(
                 }
             }
 
-            // 3. PANEL B: "WHAT YOUR TEAM CAN HIT HARD" (OFFENSIVE COVERAGE MATRIX)
+            // 3. Panel B: Offensive coverage matrix
             item {
                 val rawTotalMoves = coverageBreakdown.physicalCount + coverageBreakdown.specialCount
                 val hasMoves = rawTotalMoves > 0
@@ -908,7 +908,7 @@ fun Tab3PartyBuilderScreen(
 
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    // Uncovered Blind Spots — FlowRow prevents any right-edge badge clipping
+                    // Uncovered blind spots
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1059,7 +1059,7 @@ fun Tab3PartyBuilderScreen(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Coverage Matrix (Clean Tonal 2-Column Tiles)
+                    // Coverage matrix (2-column tiles)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1214,7 +1214,7 @@ fun Tab3PartyBuilderScreen(
 
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    // Unclipped centered search pill
+                    // Search input
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
