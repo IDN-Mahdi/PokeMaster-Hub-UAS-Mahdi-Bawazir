@@ -1,18 +1,41 @@
+# Android & Gradle
 *.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.gradle/
+.kotlin/
+.idea/
 local.properties
-.env
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
 debug.keystore
+
+# Flutter & Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/doc/api/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# IDE, OS & Temporary Files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.tmp
+*.swp
