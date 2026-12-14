@@ -171,7 +171,7 @@ class ExampleRobolectricTest {
         assertEquals(1025, all.size)
         val byId = all.associateBy { it.id }
 
-        // Verify previously miscalculated Pokémon now match official PokéAPI v2 / Game Freak stats & types
+        // Verify sample Pokémon match official PokéAPI v2 stats and types
         val bulbasaur = byId[1]!!
         assertEquals(PokemonType.GRASS, bulbasaur.primaryType)
         assertEquals(PokemonType.POISON, bulbasaur.secondaryType)
