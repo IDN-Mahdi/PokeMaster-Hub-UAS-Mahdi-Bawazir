@@ -72,7 +72,7 @@ fun Tab4PokeTypeMentorScreen(
             .fillMaxSize()
             .background(DarkScaffoldBg)
     ) {
-        // Modern Borderless Matchup Header + Single Tonal Segmented Pill
+        // Matchup header and mode switcher
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -165,7 +165,7 @@ fun Tab4PokeTypeMentorScreen(
                     }
                 }
 
-                // Single Tonal Segmented Pill: Calculator | Practice | Logic Analogies
+                // Mode switcher: Calculator, Practice, Logic Analogies
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -302,7 +302,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
     ) {
         Spacer(modifier = Modifier.height(2.dp))
 
-        // 6×3 ELEMENTAL TYPE SELECTOR CARD
+        // 6x3 type selector card
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -411,7 +411,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
             )
             Spacer(modifier = Modifier.height(10.dp))
 
-            // 6×3 Elemental Grid with subtle color tint on unselected tiles so the board feels alive
+            // 6x3 type selector grid
             val rows = gridTypes.chunked(6)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 rows.forEach { rowTypes ->
@@ -526,7 +526,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
             }
         }
 
-        // 1. DEFENSIVE DURABILITY SECTION ("How You Take Damage" — FlowRow prevents 1× Neutral clipping!)
+        // 1. Defensive matchup breakdown
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -565,7 +565,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
                 }
             }
 
-            // Summarize any empty categories cleanly into 1 subtle line instead of empty bordered filler boxes
+            // Compact summary for empty multiplier groups
             val emptyLabels = defenseTiers.filter { it.third.first.isEmpty() }.map { "${it.first} ${it.second}" }
             if (emptyLabels.isNotEmpty()) {
                 Text(
@@ -578,7 +578,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
             }
         }
 
-        // 2. OFFENSIVE STAB COVERAGE ("What You Can Hit Hard" — Split Primary & Secondary STAB)
+        // 2. Offensive STAB coverage breakdown
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -666,7 +666,7 @@ fun CleanDualTypeCalculator(isModern: Boolean) {
             }
         }
 
-        // 3. SINGLE ATTACK MULTIPLIER SIMULATOR
+        // 3. Single attack multiplier simulator
         val multColor = when (finalMultiplier) {
             4.0f -> Color(0xFFEF4444)
             2.0f -> Color(0xFFFB923C)
@@ -1034,7 +1034,7 @@ fun CompleteBattleDrillsView(
     ) {
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Borderless Tonal Category Filter Row
+        // Category filter row
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1971,7 +1971,7 @@ fun SingleTypeLogicAnalogiesView(isModern: Boolean) {
             )
 
             Column(modifier = Modifier.padding(16.dp)) {
-                // Top Badge Row: [TypePill] on left, [Modern Chart / Gen 4 Chart] on right — ZERO collision!
+                // Type badge and chart mode indicator
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1998,7 +1998,7 @@ fun SingleTypeLogicAnalogiesView(isModern: Boolean) {
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Full-width Archetype Title (never collides or truncates)
+                // Archetype title
                 Text(
                     text = guide.archetypeTitle,
                     color = InkPrimary,
@@ -2019,7 +2019,7 @@ fun SingleTypeLogicAnalogiesView(isModern: Boolean) {
             }
         }
 
-        // Section 1: Offensive Strength Logic (Clean Left Accent Bar — No Nested Box Fatigue)
+        // Offensive strength logic section
         Column(
             modifier = Modifier
                 .fillMaxWidth()
