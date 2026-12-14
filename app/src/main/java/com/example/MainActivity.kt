@@ -318,7 +318,7 @@ private fun TacticalDrawerSheetContent(
                 .padding(horizontal = 14.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            // Pokémon HOME Styled Brand & Trainer Header Card
+            // Drawer brand and trainer header card
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -445,7 +445,7 @@ private fun TacticalDrawerSheetContent(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
             )
 
-            // Featured NEW Route: Versus Compare Lab
+            // Versus Compare Lab navigation item
             DrawerNavRow(
                 icon = Icons.Default.CompareArrows,
                 title = "Versus Compare Lab",
