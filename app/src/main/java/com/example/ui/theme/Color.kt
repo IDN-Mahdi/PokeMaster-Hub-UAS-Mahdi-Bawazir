@@ -2,16 +2,16 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Pokémon HOME Meets Modern Nintendo Dark — Tonal Surface Layering
-val DarkScaffoldBg = Color(0xFF0B101D)       // Deep Midnight Indigo canvas
-val DarkSurfaceHeader = Color(0xFF101727)    // Clean Dark Glass header / nav surface
-val DarkSurfaceCard = Color(0xFF141C2F)      // Surface Level 1: Elevated Slate
-val SurfaceLevel2 = Color(0xFF1D2740)        // Surface Level 2: Soft Slate (chips, inputs, sub-tiles)
-val SurfaceLevel3 = Color(0xFF263352)        // Surface Level 3: Pressed / elevated tonal pill
+// Dark theme surface palette
+val DarkScaffoldBg = Color(0xFF0B101D)       // Canvas background
+val DarkSurfaceHeader = Color(0xFF101727)    // Header and navigation bar
+val DarkSurfaceCard = Color(0xFF141C2F)      // Card surface
+val SurfaceLevel2 = Color(0xFF1D2740)        // Chips, inputs, sub-tiles
+val SurfaceLevel3 = Color(0xFF263352)        // Pressed / active pill
 
-// Whisper-thin tonal hairlines (eliminates box-in-box border fatigue)
-val HairlineSubtle = Color(0x0DFFFFFF)       // 5% white ambient edge
-val DarkCardBorder = Color(0x0EFFFFFF)       // ~5.5% white hairline
+// Hairline borders
+val HairlineSubtle = Color(0x0DFFFFFF)
+val DarkCardBorder = Color(0x0EFFFFFF)
 val SubtleWhiteBorder = Color(0x0EFFFFFF)
 
 val UnratedCardTop = Color(0xFF182238)
@@ -46,7 +46,7 @@ val SingularFuchsiaText = Color(0xFFF0ABFC)
 val SingularFuchsiaBg = Color(0x33C026D3)
 val SingularFuchsiaBorder = Color(0x80C026D3)
 
-// Vibrant Pokémon Accents
+// Accent colors
 val NeonBlue = Color(0xFF38BDF8)
 val NeonCyan = Color(0xFF22D3EE)
 val NeonEmerald = Color(0xFF34D399)
