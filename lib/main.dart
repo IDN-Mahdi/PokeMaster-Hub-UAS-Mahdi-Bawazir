@@ -34,7 +34,7 @@ class PokeMasterApp extends StatelessWidget {
         '/': (context) => const MainShellScreen(),
         '/party-lab': (context) => const PartyLabScreen(),
       },
-      // Named Route dengan Parameter Passing untuk Halaman Baru UAS: Versus Compare Lab
+      // Named route dengan argumen opsional initialPokemonId untuk Versus Compare Lab
       onGenerateRoute: (settings) {
         if (settings.name == '/versus-compare') {
           final int? initialId = settings.arguments as int?;
@@ -198,7 +198,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  /// Global Slide-Out Tactical Navigation Drawer (Akses Cepat Halaman Baru UAS)
+  /// Navigation Drawer utama aplikasi
   Drawer _buildTacticalDrawer() {
     return Drawer(
       backgroundColor: const Color(0xFF101727),
@@ -594,7 +594,7 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _accentCyan.withOpacity(0.16),
+                        backgroundColor: _accentCyan.withValues(alpha: 0.16),
                         foregroundColor: _accentCyan,
                         elevation: 0,
                         shape: const StadiumBorder(),
@@ -608,7 +608,7 @@ class _TrainerProfileScreenState extends State<TrainerProfileScreen> {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _accentAmber.withOpacity(0.16),
+                        backgroundColor: _accentAmber.withValues(alpha: 0.16),
                         foregroundColor: _accentAmber,
                         elevation: 0,
                         shape: const StadiumBorder(),
@@ -785,7 +785,7 @@ class MatchupQuickPage extends StatelessWidget {
   }
 }
 
-/// RUTE DETAIL SPESIES: FutureBuilder 3-State + Tombol Kontekstual "Compare 1v1"
+/// Layar detail spesies dengan FutureBuilder dan tombol Compare 1v1
 class PokemonDetailScreen extends StatefulWidget {
   final int pokemonId;
   const PokemonDetailScreen({super.key, required this.pokemonId});
