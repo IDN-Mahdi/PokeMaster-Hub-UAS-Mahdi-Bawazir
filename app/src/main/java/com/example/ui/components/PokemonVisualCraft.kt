@@ -18,8 +18,7 @@ import com.example.ui.theme.DarkScaffoldBg
 import com.example.ui.theme.InkObsidian
 
 /**
- * Adaptive Contrast Ink: sharp Obsidian (#0F172A) on bright elemental colors,
- * crisp pure white (#FFFFFF) on deep/saturated elemental colors.
+ * Selects high-contrast foreground ink color for a given Pokémon type color.
  */
 fun PokemonType.adaptiveInkColor(): Color = when (this) {
     PokemonType.GROUND,
@@ -33,18 +32,17 @@ fun PokemonType.adaptiveInkColor(): Color = when (this) {
 }
 
 /**
- * Soft top luminous highlight for rich elemental gradients and pills.
+ * Top highlight tone for type badge gradients.
  */
 fun PokemonType.luminousTopColor(): Color = lerp(this.color, Color.White, 0.22f)
 
 /**
- * Slightly deepened bottom tone for rich elemental pill depth.
+ * Bottom shadow tone for type badge gradients.
  */
 fun PokemonType.deepBottomColor(): Color = lerp(this.color, Color.Black, 0.16f)
 
 /**
- * Ultra-clean geometric Pokéball vector watermark rendered at subtle ambient opacity (0.04f–0.07f).
- * Gives authentic Pokémon studio identity to cards, hero banners, arenas, and drawer headers.
+ * Geometric Pokéball vector watermark drawn at low opacity for card and banner backgrounds.
  */
 @Composable
 fun PokeballWatermark(
@@ -121,8 +119,7 @@ fun PokeballWatermark(
 }
 
 /**
- * Dynamic radial elemental aura placed behind Pokémon sprites so every Pokémon
- * radiates its signature elemental energy against Midnight Indigo / Elevated Slate surfaces.
+ * Radial background glow derived from the Pokémon's primary and secondary types.
  */
 @Composable
 fun ElementalRadialGlow(
@@ -183,7 +180,7 @@ fun ElementalRadialGlow(
 }
 
 /**
- * Deep Midnight Indigo canvas with an ultra-subtle ambient top radial tint so screens feel rich and dimensional.
+ * Root dark screen backdrop with a subtle top tint.
  */
 @Composable
 fun AmbientScreenBackdrop(
