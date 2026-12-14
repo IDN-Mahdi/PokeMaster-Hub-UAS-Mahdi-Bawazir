@@ -1546,7 +1546,7 @@ private fun UnifiedTrackerSummaryCard(
     progress: Float,
     accentColor: Color,
     modifier: Modifier = Modifier
-) {
+) { 
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
