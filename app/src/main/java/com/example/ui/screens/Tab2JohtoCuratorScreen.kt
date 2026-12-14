@@ -593,7 +593,7 @@ fun JohtoCleanFamilyCard(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // 2. Center Clean Dark Box with Sprite (No overlapping 'i' or 'undo' buttons)
+            // Sprite container
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1558,7 +1558,7 @@ fun JohtoPokedexTrackerView(
 
                         Spacer(modifier = Modifier.height(6.dp))
 
-                        // Real Pokémon Name (Always visible so user can track accurately)
+                        // Pokémon name
                         Text(
                             text = mon.name,
                             color = if (isUnseen) Color(0xFF94A3B8) else Color.White,
