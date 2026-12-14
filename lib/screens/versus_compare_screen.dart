@@ -641,7 +641,7 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
                         decoration: BoxDecoration(
                           color: _surfaceCard,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: _fighterBCrimson.withOpacity(0.5)),
+                          border: Border.all(color: _fighterBCrimson.withValues(alpha: 0.5)),
                         ),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -764,7 +764,7 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
             const SizedBox(width: 6),
             TextButton.icon(
               style: TextButton.styleFrom(
-                backgroundColor: _goldAmber.withOpacity(0.16),
+                backgroundColor: _goldAmber.withValues(alpha: 0.16),
                 foregroundColor: _goldAmber,
                 shape: const StadiumBorder(),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -827,10 +827,10 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [accent.withOpacity(0.22), _surfaceCard],
+            colors: [accent.withValues(alpha: 0.22), _surfaceCard],
           ),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: accent.withOpacity(0.35), width: 0.8),
+          border: Border.all(color: accent.withValues(alpha: 0.35), width: 0.8),
         ),
         child: Column(
           children: [
@@ -875,9 +875,9 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
                     (t) => Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: accent.withOpacity(0.16),
+                        color: accent.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: accent.withOpacity(0.4)),
+                        border: Border.all(color: accent.withValues(alpha: 0.4)),
                       ),
                       child: Text(
                         t.toUpperCase(),
@@ -952,8 +952,8 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: a.spe >= b.spe
-                    ? _fighterACyan.withOpacity(0.4)
-                    : _fighterBCrimson.withOpacity(0.4),
+                    ? _fighterACyan.withValues(alpha: 0.4)
+                    : _fighterBCrimson.withValues(alpha: 0.4),
               ),
             ),
             child: Row(
@@ -1010,7 +1010,7 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
                         child: Container(
                           height: 8,
                           decoration: BoxDecoration(
-                            color: aWins ? _fighterACyan : _fighterACyan.withOpacity(0.35),
+                            color: aWins ? _fighterACyan : _fighterACyan.withValues(alpha: 0.35),
                             borderRadius: const BorderRadius.horizontal(left: Radius.circular(4)),
                           ),
                         ),
@@ -1035,7 +1035,7 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
                         child: Container(
                           height: 8,
                           decoration: BoxDecoration(
-                            color: bWins ? _fighterBCrimson : _fighterBCrimson.withOpacity(0.35),
+                            color: bWins ? _fighterBCrimson : _fighterBCrimson.withValues(alpha: 0.35),
                             borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
                           ),
                         ),
@@ -1153,9 +1153,9 @@ class _VersusCompareScreenState extends State<VersusCompareScreen> {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: pillColor.withOpacity(0.14),
+                  color: pillColor.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: pillColor.withOpacity(0.45)),
+                  border: Border.all(color: pillColor.withValues(alpha: 0.45)),
                 ),
                 child: Text(
                   '${e.key} STAB: ${mult == mult.roundToDouble() ? mult.toInt() : mult}x',
