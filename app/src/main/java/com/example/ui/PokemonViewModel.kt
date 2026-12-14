@@ -305,7 +305,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // --- RATING ACTIONS ---
+    // Rating actions
     fun ratePokemon(id: Int, status: RatingStatus, specificTag: RatingTag? = null) {
         val mon = pokeMap[id] ?: return
         val current = _ratings.value[id] ?: PokemonRating(id)
@@ -440,7 +440,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         triggerAutosave()
     }
 
-    // --- TRACKER ACTIONS ---
+    // Tracker actions
     fun setTrackerStatus(id: Int, newStatus: TrackerStatus) {
         val prev = _tracker.value[id]?.status ?: TrackerStatus.UNSEEN
         if (prev != newStatus) {
@@ -476,7 +476,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         triggerAutosave()
     }
 
-    // --- PARTY ROSTER ACTIONS ---
+    // Party roster actions
     fun togglePartySlotShiny(slotIndex: Int) {
         val currentSlots = _partySlots.value.toMutableList()
         if (slotIndex in currentSlots.indices) {
@@ -557,7 +557,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // --- JOHTO MODE A & B ---
+    // Johto mode A & B actions
     fun setTypeQuota(type: PokemonType, quota: Int) {
         prefs.setTypeQuota(type, quota)
         val newQuotas = _typeQuotas.value.toMutableMap()
@@ -669,7 +669,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         _preferredStages.value = newMap
     }
 
-    // --- CONTROLS & MODALS ---
+    // Controls and modals
     fun setRegionalFilter(filter: RegionalFilter) {
         _regionalFilter.value = filter
     }
@@ -833,7 +833,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // --- VERSUS COMPARE LAB ACTIONS ---
+    // Versus Compare Lab actions
     fun setVersusFighterA(pokemonId: Int) {
         _versusFighterAId.value = pokemonId
         fetchPokemonLiveDetails(pokemonId)
@@ -904,7 +904,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // --- DEVICE CAPABILITIES: ASYNC TRAINER AVATAR & MATCHUP PROOF PERSISTENCE ---
+    // Trainer avatar and matchup photo persistence
     fun updateTrainerAvatarFromUri(sourceUri: Uri, onComplete: (Boolean, String) -> Unit = { _, _ -> }) {
         viewModelScope.launch {
             _isProcessingMedia.value = true
@@ -1084,7 +1084,7 @@ class PokemonViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    // --- EXPORT & IMPORT ---
+    // Export and import
     fun exportJsonString(): String {
         return storage.exportToJson(
             ratings = _ratings.value,
