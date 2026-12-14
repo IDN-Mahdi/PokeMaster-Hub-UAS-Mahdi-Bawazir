@@ -432,7 +432,7 @@ fun Tab5TrainerProfileScreen(
                     horizontalAlignment = Alignment.End,
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    // Replay Celebration Entrance (strictly single-line, tonal pill)
+                    // Replay entrance animation button
                     Row(
                         modifier = Modifier
                             .clip(CircleShape)
@@ -490,7 +490,7 @@ fun Tab5TrainerProfileScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // LIVE 4:3 HGSS HALL OF FAME ANIMATED STAGE
+            // Live 4:3 HGSS Hall of Fame stage
             HgssHallOfFameAnimatedCanvas(
                 trainerName = trainerName.ifBlank { "Mahdi" },
                 trainerId = trainerId.ifBlank { "04933" },
@@ -504,7 +504,7 @@ fun Tab5TrainerProfileScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Custom Inputs: Trainer Name, ID No., Play Time (Clean Tonal Fields)
+            // Trainer Name, ID No., and Play Time inputs
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -568,7 +568,7 @@ fun Tab5TrainerProfileScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Borderless Tonal Trainer Avatar Style Selector
+            // Trainer avatar style selector
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -925,7 +925,7 @@ fun Tab5TrainerProfileScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Device Capabilities Action Row: Change Photo & Test Battle Alert (Borderless Tonal Pills)
+                // Device capabilities actions: Change Photo and Test Battle Alert
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1357,7 +1357,7 @@ fun Tab5TrainerProfileScreen(
         )
     }
 
-    // Hall of Fame Slot Pokémon Picker Modal (Unclipped Centered Search Pill)
+    // Hall of Fame slot Pokémon picker modal
     pickingHofSlotIndex?.let { slotIdx ->
         var searchQ by remember { mutableStateOf("") }
         val filteredMons = remember(searchQ, viewModel.allPokemonList) {
