@@ -70,7 +70,7 @@ object BattleDrillsEngine {
     )
 
     /**
-     * The 9 unused type combinations explicitly highlighted in the specification
+     * The 9 unused dual-type combinations in official games.
      */
     private val UNUSED_TYPE_PAIRINGS: Set<Set<PokemonType>> = setOf(
         setOf(PokemonType.NORMAL, PokemonType.ICE),
@@ -269,9 +269,9 @@ object BattleDrillsEngine {
     }
 
     /**
-     * Category 1: Advantage Drill (replaces Tactical "Stay or Switch?")
+     * Category 1: Advantage Drill
      * Asks who has the type advantage between Your Pokémon and Opponent's Pokémon.
-     * Provides 3 plain-text options (no colorful TypePill panels):
+     * Options:
      *   0 -> Your Pokémon has the advantage
      *   1 -> Equal (Balanced matchup)
      *   2 -> Opponent's Pokémon has the advantage
@@ -349,7 +349,7 @@ object BattleDrillsEngine {
                 "Equal (Balanced matchup)",
                 "Opponent has the advantage"
             ),
-            // Plain text ONLY for Advantage options (no colorful TypePill panels)
+            // Plain-text options for Advantage drills
             optionTypes = listOf(emptyList(), emptyList(), emptyList()),
             correctIndex = correctIdx,
             calculationBreakdown = breakdown,
@@ -358,9 +358,8 @@ object BattleDrillsEngine {
     }
 
     /**
-     * Category 2: STAB Drill (replaces Counter "Attack with What?")
+     * Category 2: STAB Drill
      * Asks which attack types deal super-effective damage against an opponent's type combo.
-     * Options use colorful TypePill panels ONLY.
      */
     private fun generateStabQuestion(
         comboIndex: Int,
