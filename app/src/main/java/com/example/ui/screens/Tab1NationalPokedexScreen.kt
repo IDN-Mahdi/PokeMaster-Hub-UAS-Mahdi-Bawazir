@@ -281,7 +281,7 @@ fun Tab1NationalPokedexScreen(
                 )
             )
     ) {
-        // CLEAN BORDERLESS POKÉMON HOME HEADER
+        // Top header bar
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -289,7 +289,7 @@ fun Tab1NationalPokedexScreen(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // ROW 1: Borderless Hamburger · Segmented [Picker | Tracker] · Borderless Actions (✦ ↑ ↺ ⇄ DS)
+            // Row 1: drawer menu, mode switcher, and quick actions
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -311,7 +311,7 @@ fun Tab1NationalPokedexScreen(
                     )
                 }
 
-                // Segmented Pill Switcher: Picker | Tracker (Warm Gold/Coral & Emerald Gradients, Zero Border)
+                // Mode switcher: Picker vs Tracker
                 Row(
                     modifier = Modifier
                         .weight(1f)
@@ -350,7 +350,7 @@ fun Tab1NationalPokedexScreen(
                     }
                 }
 
-                // Borderless Action Icons: ✦ Shiny · ↑ Family · ↺ History · ⇄ 1v1 · DS
+                // Action icons: Shiny, Family, History, 1v1, DS
                 Box(
                     modifier = Modifier
                         .size(32.dp)
@@ -507,7 +507,7 @@ fun Tab1NationalPokedexScreen(
                 }
             }
 
-            // ROW 2: Soft Tonal Filter Strip (Pokédex · Gens · Types · ❖) — Zero Clashing Borders
+            // Row 2: Pokédex, generation, type, and rating filters
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -782,7 +782,7 @@ fun Tab1NationalPokedexScreen(
                 }
             }
 
-            // ROW 3: Modern 44dp Pill Search Bar + Minimal [1 2 3 4 5] Density Segmented Control
+            // Row 3: Search bar and column density selector
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -887,7 +887,7 @@ fun Tab1NationalPokedexScreen(
                 }
             }
 
-            // SLIM TELEMETRY STRIP (Zero Heavy Boxes)
+            // Summary metrics strip
             if (pageMode == PokedexPageMode.LOVE_EM_ALL_PICKER) {
                 Row(
                     modifier = Modifier
@@ -966,7 +966,7 @@ fun Tab1NationalPokedexScreen(
                     )
                 }
             } else {
-                // TRACKER SUMMARY STRIP + STATUS FILTER PILLS
+                // Tracker summary strip and status filters
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -1027,7 +1027,7 @@ fun Tab1NationalPokedexScreen(
             }
         }
 
-        // MAIN POKÉDEX GRID WITH PINCH-TO-ZOOM GESTURE (1 to 5 columns per row)
+        // Main Pokédex grid with pinch-to-zoom (1 to 5 columns)
         val gridSpacing = when {
             gridColumns >= 4 -> 6.dp
             gridColumns == 3 -> 8.dp
@@ -1282,7 +1282,7 @@ private fun UnifiedTrackerPokemonCard(
                     .fillMaxWidth()
                     .padding(horizontal = if (isMicroGrid) 5.dp else 9.dp, vertical = if (isMicroGrid) 5.dp else 9.dp)
             ) {
-            // Top Row: Dex No + BST + Solid Single-letter Tier (No collision!)
+            // Top row: Dex number, BST, and tier badge
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1400,7 +1400,7 @@ private fun UnifiedTrackerPokemonCard(
                 )
             }
 
-            // Name + Type (Strict single-line anti-wrap guard)
+            // Name and type labels
             Text(
                 text = pokemon.name,
                 color = if (isUnseen) Color(0xFF94A3B8) else Color.White,
@@ -1470,7 +1470,7 @@ private fun UnifiedTrackerPokemonCard(
                 }
             }
 
-            // 3-way status toggles: soft tonal capsule (no heavy outer border)
+            // 3-way tracker status toggles
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
