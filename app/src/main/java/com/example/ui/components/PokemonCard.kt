@@ -118,7 +118,7 @@ fun PokemonCard(
 
     val tierSingleLetter = if (activeTier == Tier.TRAP) "F" else activeTier.label
 
-    // Whisper-thin tonal border (replaces heavy 1.5dp neon outlines)
+    // Subtle tonal border
     val cardBorderColor = remember(status, tags, effectivePrimary) {
         when {
             status == RatingStatus.LIKE && tags.isNotEmpty() -> {
@@ -244,7 +244,7 @@ fun PokemonCard(
                     }
                 }
                 else -> {
-                    // Rich Elevated Slate with Dynamic Elemental Radial Glow & Subtle Pokéball Watermark
+                    // Elevated card surface with elemental glow and watermark
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -505,7 +505,7 @@ fun PokemonCard(
                     }
                 }
 
-                // MIDDLE: Vibrant Pokémon Sprite centered cleanly over elemental aura
+                // Center sprite over elemental glow
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -520,7 +520,7 @@ fun PokemonCard(
                     )
                 }
 
-                // BOTTOM: Pokémon Name + Rich Elemental Type Pills
+                // Name and type badges
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -631,8 +631,7 @@ fun PokemonCard(
 }
 
 /**
- * Rich Elemental Type Pill: soft top luminous gradient, organic rounded pill corners,
- * tight editorial letter-spacing (0.4.sp), and Adaptive Contrast Ink (#0F172A on light types).
+ * Styled type badge with vertical gradient and contrast-aware text color.
  */
 @Composable
 fun TypePill(
