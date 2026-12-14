@@ -1,0 +1,34 @@
+name: pokemaster_hub
+description: "PokéMaster Hub: National 1025 & HGSS Tactical Suite (Final UAS Edition)"
+publish_to: 'none'
+version: 2.1.0+3
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # REST API HTTP client (PokéAPI v2)
+  http: ^1.2.0
+  # Local preferences storage
+  shared_preferences: ^2.2.2
+  # Local SQLite database
+  sqflite: ^2.3.2
+  path: ^1.9.0
+  # Local JSON file backup and offline API cache
+  path_provider: ^2.1.2
+  # Pokémon cry audio playback
+  audioplayers: ^6.0.0
+  # Device capabilities: camera, gallery, runtime permissions, local notifications
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  flutter_local_notifications: ^17.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
