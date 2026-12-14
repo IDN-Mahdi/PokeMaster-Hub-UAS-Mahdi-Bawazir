@@ -172,7 +172,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         }
     }
 
-    // --- RATINGS CRUD ---
+    // Ratings CRUD
     fun getAllRatings(): Map<Int, PokemonRating> {
         val map = HashMap<Int, PokemonRating>()
         val db = readableDatabase
@@ -213,7 +213,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         db.insertWithOnConflict(TABLE_RATINGS, null, cv, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
-    // --- TRACKER CRUD ---
+    // Tracker CRUD
     fun getAllTrackerEntries(): Map<Int, PokemonTrackerEntry> {
         val map = HashMap<Int, PokemonTrackerEntry>()
         val db = readableDatabase
@@ -245,7 +245,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         db.insertWithOnConflict(TABLE_TRACKER, null, cv, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
-    // --- RECENT 10 RATINGS CRUD ---
+    // Recent ratings CRUD
     fun getRecentRatings(limit: Int = 10): List<RecentRatingAction> {
         val list = mutableListOf<RecentRatingAction>()
         val db = readableDatabase
@@ -297,7 +297,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         writableDatabase.delete(TABLE_RECENT, "$COL_REC_ID = ?", arrayOf(id.toString()))
     }
 
-    // --- RECENT TRACKER ACTIONS CRUD ---
+    // Recent tracker actions CRUD
     fun getRecentTrackerActions(limit: Int = 15): List<RecentTrackerAction> {
         val list = mutableListOf<RecentTrackerAction>()
         val db = readableDatabase
@@ -375,7 +375,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
         } catch (_: Exception) {}
     }
 
-    // --- PARTY ROSTER CRUD ---
+    // Party roster CRUD
     fun getPartySlots(): List<PartySlot> {
         val list = mutableListOf<PartySlot>()
         val db = readableDatabase
@@ -506,7 +506,7 @@ class AppDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_N
             .toSet()
     }
 
-    // --- SAVED COMPARISONS CRUD (VERSUS COMPARE LAB) ---
+    // Saved comparisons CRUD (Versus Compare Lab)
     fun insertComparison(comparison: SavedComparison): Long {
         val db = writableDatabase
         db.execSQL(
